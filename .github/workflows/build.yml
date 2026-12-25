@@ -14,8 +14,8 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
-      - run: python -m py_compile md5_txt.py
-      - run: python -m pip install pyinstaller
+      - run: python -m py_compile md5_txt.py txt_manager.py
+      - run: python -m pip install pyinstaller send2trash
       - run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name MD5-TXT md5_txt.py
       - uses: actions/upload-artifact@v4
         with:
