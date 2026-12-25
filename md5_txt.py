@@ -615,6 +615,7 @@ class MD5BatchApp:
             action_frame, text="开始批量扫描", command=self.start_scan
         )
         self.start_btn.pack(side="left")
+        ttk.Button(action_frame, text="TXT 搜索/文件管理", command=self.open_txt_manager).pack(side="left", padx=4)
 
         self.stop_btn = ttk.Button(
             action_frame, text="停止（保存断点）", command=self.stop_scan, state="disabled"
@@ -648,6 +649,14 @@ class MD5BatchApp:
             foreground="#555555"
         )
         bottom.pack(anchor="w", pady=(8, 0))
+
+    def open_txt_manager(self):
+        if self.running:
+            messagebox.showwarning("提示", "请先停止 MD5 扫描。", parent=self.root)
+            return
+        from txt_manager import TxtWindow
+        window = TxtWindow(self.root, self.roots)
+        window.win.grab_set()
 
     def _append_log(self, text):
         self.log_text.configure(state="normal")
